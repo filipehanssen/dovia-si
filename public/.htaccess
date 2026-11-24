@@ -5,8 +5,5 @@ RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteCond %{HTTP_HOST} ^www\.dovia\.si$ [NC]
 RewriteRule ^(.*)$ https://dovia.si/$1 [R=301,L]
 Options -Indexes
-# Rotas da página (ex.: /solucoes) servem o index.html; ficheiros, pastas, /api e /.well-known ficam como estão. (PRO-18, só no ramo local)
-RewriteCond %{REQUEST_URI} !^/(api|\.well-known)/
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ /index.html [L]
+# /solucoes (e /solucoes/) servem solucoes.html, com meta próprias. Outros caminhos inexistentes continuam a dar 404.
+RewriteRule ^solucoes/?$ /solucoes.html [L]

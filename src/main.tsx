@@ -4,8 +4,8 @@ import HomeDovia from "./proposta-v2/HomeDovia";
 import SolucoesDovia from "./proposta-v2/SolucoesDovia";
 import "./styles.css";
 
-/* AVALIAÇÃO LOCAL (PRO-18, ramo proposta-v2-chatgpt): a home é substituída pela proposta V2; /solucoes é a página nova. Não publicar. */
-const Pagina = location.pathname.replace(/\/+$/, "") === "/solucoes" ? SolucoesDovia : HomeDovia;
+/* Home = proposta V2 (base ChatGPT) com os elementos da Dovia; /solucoes (solucoes.html, com meta próprias) = página de soluções. PRO-18. */
+const Pagina = /^\/solucoes(\.html)?\/?$/.test(location.pathname) ? SolucoesDovia : HomeDovia;
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

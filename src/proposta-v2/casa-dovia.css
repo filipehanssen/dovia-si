@@ -15,3 +15,41 @@
 .dv-slot-assinatura { margin-top: 72px; text-align: center; }
 .dv-assinatura { font-size: clamp(30px, 4.2vw, 60px); line-height: 1.1; letter-spacing: -0.04em; font-weight: 600; color: var(--ink); text-wrap: balance; }
 .dv-assinatura .frase-grad { display: block; margin-top: 0.15em; }
+
+/* PRO-18b · Legibilidade sobre o mundo: halo como o .leitura de main, sem desfocar o Campo. */
+.dv-page :is(h1, h2, h3, h4, p, li, blockquote, dt, dd, figcaption, .dv-discover, .ds-path-step span) {
+  text-shadow: 0 0 16px var(--bg), 0 0 5px var(--bg), 0 0 1px var(--bg);
+}
+.dv-page :is(.dv-button, .dv-switch, .dv-ai-badge, .dv-dots, .dv-header),
+.dv-page :is(.dv-button, .dv-switch, .dv-header) * { text-shadow: none; }
+/* Cartões e painéis: base quase opaca da cor do tema por baixo do brilho do ChatGPT (sem blur). */
+.dv-page :is(.dv-card, .dv-question-card, .ds-system > div, .ds-reflection-panel, .ds-path-step, .ds-reflection-details li, .ds-home-link, .ds-example-notice),
+.ds-page .ds-secondary {
+  background-color: color-mix(in srgb, var(--bg) 88%, transparent);
+}
+/* Botão «Outra pergunta» só com ícone. */
+#ds-next { gap: 0; }
+
+/* PRO-18b · Telemóvel: Entrar passa do cabeçalho para o rodapé até 680 px (o breakpoint da V2). */
+.dv-entrar-rodape { display: none; align-items: center; gap: 8px; color: var(--ink); }
+.dv-entrar-rodape .dv-icon { width: 20px; height: 20px; margin: 0; }
+@media (max-width: 680px) {
+  .dv-header .dv-entrar { display: none; }
+  .dv-entrar-rodape { display: inline-flex; }
+}
+/* «Vamos conversar» sempre numa linha, de 320 px ao desktop, sem nada cortado. */
+.dv-header .dv-header-actions .dv-button { white-space: nowrap; }
+@media (max-width: 1050px) and (min-width: 681px) {
+  .dv-header.dv-header { gap: 18px; }
+  .dv-header nav { gap: 14px; }
+  .dv-header .dv-header-actions { gap: 8px; }
+}
+@media (max-width: 400px) {
+  .dv-header.dv-header { padding: 0 14px; gap: 12px; }
+  .dv-header .dv-header-actions { gap: 8px; }
+  .dv-header .dv-header-actions .dv-button { padding-left: 14px; padding-right: 14px; }
+  .dv-header .dv-header-actions .dv-button svg { display: none; }
+}
+
+/* PRO-18b · Contraste: etiqueta pequena sobre o painel com brilho teal, no claro (4,45 → 7,6:1). */
+.dv-page[data-theme="claro"] .ds-reflection-panel .dv-eyebrow { color: #045e59; }

@@ -1,7 +1,7 @@
 /* Elementos da Dovia (página atual em main) reintroduzidos na proposta V2, sem alterar os ficheiros do ChatGPT:
    fundo do mundo em pixels (Campo, igual), logótipo oficial (gradiente teal; animado na abertura), ícone Entrar,
-   assinatura «Dovia.si. A SuperInteligência…», janela do Dovia (Conversa com as sugestões) e meta por página. */
-import { useEffect, useLayoutEffect, useState, type RefObject } from "react";
+   assinatura «Dovia.si. A SuperInteligência…», janela do Dovia (Conversa com as sugestões). */
+import { useLayoutEffect, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { Campo } from "@/components/campo";
 import { Logo } from "@/components/logo";
@@ -15,6 +15,8 @@ const PESSOA = '<svg viewBox="0 0 24 24" class="dv-icon" fill="none" stroke="cur
 export function prepararMarkup(raw: string, home: boolean): string {
   let s = raw.replace(SVG_LOGO, '<span class="dv-slot-logo"></span>');
   s = s.replace('<button class="dv-theme"', '<a class="dv-entrar" href="https://office.dovia.si" aria-label="Entrar (equipa Dovia)" title="Entrar (equipa Dovia)">' + PESSOA + '</a><button class="dv-theme"');
+  // Entrar também no rodapé (só aparece em ecrãs pequenos, onde sai do cabeçalho para «Vamos conversar» caber numa linha).
+  s = s.replace(/(<footer[^>]*><span class="dv-slot-logo"><\/span>)/, '$1<a class="dv-entrar-rodape" href="https://office.dovia.si" aria-label="Entrar (equipa Dovia)">' + PESSOA + '<span>Entrar</span></a>');
   if (home) {
     s = s.replace('<div class="dv-hero-content">', '<div class="dv-hero-content"><span class="dv-slot-marca"></span>');
     s = s.replace(/(<section id="conversa"[\s\S]*?)<footer>/, '$1<div class="dv-slot-assinatura"></div><footer>');
@@ -22,19 +24,12 @@ export function prepararMarkup(raw: string, home: boolean): string {
   return s;
 }
 
-type Meta = { titulo: string; descricao: string };
-export function CasaDovia({ root, meta }: { root: RefObject<HTMLDivElement | null>; meta?: Meta }) {
+export function CasaDovia({ root }: { root: RefObject<HTMLDivElement | null> }) {
   const [slots, setSlots] = useState<{ logos: Element[]; marca: Element | null; assinatura: Element | null }>({ logos: [], marca: null, assinatura: null });
   useLayoutEffect(() => {
     const r = root.current; if (!r) return;
     setSlots({ logos: [...r.querySelectorAll(".dv-slot-logo")], marca: r.querySelector(".dv-slot-marca"), assinatura: r.querySelector(".dv-slot-assinatura") });
   }, [root]);
-  useEffect(() => {
-    if (!meta) return;
-    const d = document.querySelector('meta[name="description"]'); const t0 = document.title; const d0 = d?.getAttribute("content") ?? "";
-    document.title = meta.titulo; d?.setAttribute("content", meta.descricao);
-    return () => { document.title = t0; d?.setAttribute("content", d0); };
-  }, [meta]);
   return (
     <>
       <Campo />
