@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dovia — A empresa não se adapta à IA</title>
+    <meta name="description" content="A Dovia implementa a inteligência de uma empresa. Uma IA que se adapta à empresa, com função, voz e limite, dentro do lugar onde o trabalho fica." />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content="Dovia — A empresa não se adapta à IA" />
+    <meta property="og:description" content="A superinteligência que aprende a tua empresa." />
+    <meta property="og:image" content="/og.jpg" />
+    <script>
+      try {
+        var t = localStorage.getItem("dovia-tema");
+        document.documentElement.dataset.theme = t === "claro" ? "claro" : "escuro";
+      } catch (e) {
+        document.documentElement.dataset.theme = "escuro";
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

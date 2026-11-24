@@ -1,0 +1,533 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: Manrope;
+  src: url("/fonts/manrope.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url("/fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@theme {
+  --color-bg: #000000;
+  --color-ink: #ffffff;
+  --color-muted: #a3a3a0;
+  --color-faint: #6e6e6a;
+  --color-accent: #009e98;
+  --color-on-accent: #000000;
+  --color-line: rgba(255, 255, 255, 0.1);
+  --color-surface: rgba(16, 16, 16, 0.32);
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Manrope", "Inter", system-ui, sans-serif;
+}
+
+html[data-theme="claro"] {
+  --color-bg: #ffffff;
+  --color-ink: #000000;
+  --color-muted: #5e5e5b;
+  --color-faint: #8e8e8a;
+  --color-line: rgba(0, 0, 0, 0.1);
+  --color-surface: rgba(255, 255, 255, 0.38);
+  color-scheme: light;
+}
+
+html[data-theme="escuro"] {
+  color-scheme: dark;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+  --topo: 4.5rem;
+  --vh: 100svh;
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: 0px;
+}
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+  }
+  ::selection {
+    background: #009e98;
+    color: #000000;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.leitura {
+  text-shadow: 0 0 18px var(--color-bg), 0 1px 2px var(--color-bg);
+}
+
+.btn-viva {
+  background: linear-gradient(180deg, #00ada6, #009089);
+  color: #000000;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 10px 28px -10px rgba(0, 158, 152, 0.9);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+}
+.btn-viva:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 0 0 1px rgba(0, 158, 152, 0.5),
+    0 16px 36px -8px rgba(0, 158, 152, 0.85);
+}
+.btn-viva:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-viva {
+    animation: btnVida 2.6s ease-in-out infinite;
+  }
+  .btn-viva:hover,
+  .btn-viva:active {
+    animation: none;
+  }
+}
+
+@keyframes btnVida {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.34),
+      0 10px 26px -10px rgba(0, 158, 152, 0.75);
+  }
+  50% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      0 0 24px -2px rgba(0, 255, 244, 0.45),
+      0 14px 34px -8px rgba(0, 158, 152, 1);
+  }
+}
+
+.caixa-brilho {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(180deg, rgba(0, 173, 166, 0.2), rgba(0, 158, 152, 0) 34%);
+  box-shadow:
+    inset 0 1px 0 rgba(216, 255, 251, 0.55),
+    inset 0 18px 28px -18px rgba(0, 255, 244, 0.45);
+}
+
+.dovia-halo {
+  background-color: var(--color-surface);
+  background-image:
+    radial-gradient(160px 90px at 50% 0%, rgba(0, 255, 244, 0.34), transparent 72%),
+    linear-gradient(180deg, rgba(0, 173, 166, 0.4), rgba(0, 158, 152, 0) 38%);
+  box-shadow:
+    inset 0 1px 0 rgba(216, 255, 251, 0.7),
+    0 0 48px -12px rgba(0, 158, 152, 0.65);
+}
+
+.slide {
+  display: flex;
+  align-items: safe center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--vh);
+  min-height: var(--vh);
+  max-height: var(--vh);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  padding-top: var(--topo);
+  padding-bottom: var(--topo);
+  overflow: hidden;
+}
+
+.slide-miolo {
+  width: 100%;
+}
+
+.peca {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.slide.no-ar .peca {
+  opacity: 1;
+  transform: none;
+}
+
+.hero-marca,
+.hero-frase {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.slide.no-ar .hero-marca {
+  animation: heroMarca 1.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.slide.no-ar .hero-frase {
+  animation: heroFrase 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+}
+
+@keyframes heroMarca {
+  0% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(18px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+@keyframes heroFrase {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.frase-grad {
+  background-image: linear-gradient(180deg, #f4fffe 0%, #7dfff6 22%, #00ada6 58%, #06756f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.letra-si {
+  background: none;
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+}
+
+html[data-theme="claro"] .frase-grad {
+  background-image: linear-gradient(180deg, #00c4bc 0%, #009e98 48%, #045e59 100%);
+}
+
+html[data-theme="claro"] .letra-si {
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+  background-color: #009e98;
+  border-radius: 0.12em;
+  padding: 0 0.05em;
+}
+
+.btn-ia {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 2.25rem;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 186, 178, 0.75);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #e9fffc;
+  background-color: rgba(4, 24, 22, 0.42);
+  background-image: linear-gradient(180deg, rgba(0, 173, 166, 0.38), rgba(0, 40, 38, 0.08) 46%);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(216, 255, 251, 0.35);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-ia:hover {
+  transform: translateY(-2px);
+  border-color: rgba(216, 255, 251, 0.8);
+  box-shadow:
+    inset 0 1px 0 rgba(216, 255, 251, 0.45),
+    0 0 22px -8px rgba(0, 255, 244, 0.7);
+}
+
+.btn-ia:active {
+  transform: scale(0.97);
+}
+
+.btn-ia-grande {
+  height: 4rem;
+  gap: 0.7rem;
+  padding: 0 1.6rem;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+}
+
+.tag-ia {
+  display: inline-flex;
+  align-items: center;
+  height: 1.5rem;
+  padding: 0 0.6rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #04221f;
+  background: linear-gradient(180deg, #e9fffc, #00ada6);
+  box-shadow: 0 0 16px -4px rgba(0, 255, 244, 0.85);
+}
+
+.anel-pixels {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  width: 0;
+  height: 0;
+  animation: girar 24s linear infinite;
+}
+
+.anel-inverso {
+  animation-duration: 16s;
+  animation-direction: reverse;
+}
+
+.anel-pixels i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  margin: -1.5px;
+  border-radius: 999px;
+  background: #009e98;
+  box-shadow: 0 0 6px rgba(0, 255, 244, 0.65);
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ico-agulha {
+  transform-box: view-box;
+  transform-origin: 6px 11px;
+  animation: agulha 3.4s ease-in-out infinite;
+}
+
+@keyframes agulha {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  16% {
+    transform: rotate(-18deg);
+  }
+  38% {
+    transform: rotate(13deg);
+  }
+  58% {
+    transform: rotate(-7deg);
+  }
+  76% {
+    transform: rotate(3deg);
+  }
+  90% {
+    transform: rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ico-relogio,
+  .ico-relogio-b,
+  .ico-ponteiro,
+  .ico-olhar,
+  .ico-nivel,
+  .ico-simbolo {
+    transform-box: view-box;
+  }
+  .ico-flutua {
+    animation: icoFlutua 3.2s ease-in-out infinite;
+  }
+  .ico-bot-a {
+    animation: icoFlutua 2.4s ease-in-out infinite;
+  }
+  .ico-bot-b {
+    animation: icoFlutua 2.8s ease-in-out infinite 0.35s;
+  }
+  .ico-bot-c {
+    animation: icoFlutua 2.2s ease-in-out infinite 0.7s;
+  }
+  .ico-pisca {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: icoPisca 3.6s ease-in-out infinite;
+  }
+  .ico-ponteiro {
+    animation: icoPonteiro 2.6s ease-in-out infinite;
+  }
+  .ico-pontos {
+    animation: icoPisca 1.8s ease-in-out infinite;
+  }
+  .ico-relogio {
+    transform-origin: 22px 34px;
+    animation: icoGira 8s linear infinite;
+  }
+  .ico-relogio-b {
+    transform-origin: 44px 28px;
+    animation: icoGira 5.5s linear infinite;
+  }
+  .ico-olhar {
+    animation: icoOlhar 4s ease-in-out infinite;
+  }
+  .ico-nivel {
+    transform-origin: 23px 32px;
+    animation: icoNivel 2.6s ease-in-out infinite;
+  }
+  .ico-simbolo {
+    animation: icoPulso 3s ease-in-out infinite;
+  }
+  .ico-digita {
+    animation: digita 1.2s ease-in-out infinite;
+  }
+  .ico-digita.d2 {
+    animation-delay: 0.2s;
+  }
+  .ico-digita.d3 {
+    animation-delay: 0.4s;
+  }
+  .rel-a-longo,
+  .rel-a-curto,
+  .rel-b-longo,
+  .rel-b-curto,
+  .rel-c-longo,
+  .rel-c-curto {
+    transform-box: view-box;
+  }
+  .rel-a-longo,
+  .rel-a-curto {
+    transform-origin: 22px 34px;
+  }
+  .rel-b-longo,
+  .rel-b-curto {
+    transform-origin: 44px 28px;
+  }
+  .rel-c-longo,
+  .rel-c-curto {
+    transform-origin: 48px 44px;
+  }
+  .rel-a-longo {
+    animation: icoGira 3s linear infinite;
+  }
+  .rel-a-curto {
+    animation: icoGira 9s linear infinite;
+  }
+  .rel-b-longo {
+    animation: icoGira 2.4s linear infinite;
+  }
+  .rel-b-curto {
+    animation: icoGira 8s linear infinite;
+  }
+  .rel-c-longo {
+    animation: icoGira 2.6s linear infinite;
+  }
+  .rel-c-curto {
+    animation: icoGira 8.5s linear infinite;
+  }
+  .ico-busca {
+    animation: busca 2.2s ease-in-out infinite;
+  }
+}
+
+@keyframes icoFlutua {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes icoPisca {
+  0%,
+  40%,
+  100% {
+    transform: scaleY(1);
+  }
+  46%,
+  52% {
+    transform: scaleY(0.12);
+  }
+}
+@keyframes icoPonteiro {
+  50% {
+    transform: translateY(3px);
+  }
+}
+@keyframes icoGira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes icoOlhar {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+}
+@keyframes icoNivel {
+  50% {
+    transform: scaleX(0.62);
+  }
+}
+@keyframes icoPulso {
+  50% {
+    transform: translateY(-3px) scale(1.04);
+  }
+}
+
+@keyframes digita {
+  0%,
+  65%,
+  100% {
+    opacity: 0.25;
+  }
+  32% {
+    opacity: 1;
+  }
+}
+
+@keyframes busca {
+  0%,
+  100% {
+    transform: translateX(-2.4px);
+  }
+  50% {
+    transform: translateX(2.4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-snap-type: none;
+  }
+  .peca,
+  .hero-marca,
+  .hero-frase {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    filter: none;
+    transition: none;
+  }
+  .anel-pixels,
+  .ico-agulha {
+    animation: none;
+  }
+}
