@@ -5,3 +5,5 @@ RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteCond %{HTTP_HOST} ^www\.dovia\.si$ [NC]
 RewriteRule ^(.*)$ https://dovia.si/$1 [R=301,L]
 Options -Indexes
+# /solucoes (e /solucoes/) servem solucoes.html, com meta próprias. Outros caminhos inexistentes continuam a dar 404.
+RewriteRule ^solucoes/?$ /solucoes.html [L]
