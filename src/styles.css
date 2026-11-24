@@ -212,6 +212,10 @@ html[data-theme="escuro"] {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  -webkit-text-fill-color: transparent;
+  /* O halo de .leitura (text-shadow) pintava por cima do gradiente e escondia o texto: aqui o halo vem do filtro. */
+  text-shadow: none;
+  filter: drop-shadow(0 0 14px var(--color-bg)) drop-shadow(0 1px 2px var(--color-bg));
 }
 
 .letra-si {
@@ -221,7 +225,8 @@ html[data-theme="escuro"] {
 }
 
 html[data-theme="claro"] .frase-grad {
-  background-image: linear-gradient(180deg, #00c4bc 0%, #009e98 48%, #045e59 100%);
+  /* Em fundo branco todas as paragens ficam ≥ 3:1 (AA para texto grande): #009e98 3,3:1 · #045e59 7,6:1 */
+  background-image: linear-gradient(180deg, #009e98 0%, #007e79 48%, #045e59 100%);
 }
 
 html[data-theme="claro"] .letra-si {
