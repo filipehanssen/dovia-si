@@ -39,11 +39,11 @@ export default function Home() {
               <a className="hover:text-ink" href="#dovia">
                 A Dovia
               </a>
-              <a className="hover:text-ink" href="#metodo">
-                O método
-              </a>
               <a className="hover:text-ink" href="#lugar">
                 O lugar
+              </a>
+              <a className="hover:text-ink" href="#metodo">
+                O método
               </a>
               <a className="hover:text-ink" href="#economia">
                 A economia
@@ -58,7 +58,7 @@ export default function Home() {
               >
                 {claro ? <Lua /> : <Sol />}
               </button>
-              <a href="https://office.dovia.si" className="grid size-11 place-items-center rounded-full text-muted hover:text-ink" aria-label="Entrar">
+              <a href="https://office.dovia.si" className="grid size-11 place-items-center rounded-full text-muted hover:text-ink" aria-label="Entrar (equipa Dovia)">
                 <Pessoa />
               </a>
               <a href={`mailto:${MAIL}`} onClick={conversar} className="btn-ia">
@@ -86,18 +86,32 @@ export default function Home() {
                     <Simbolo className="size-16" />
                   </div>
                   <div className="mt-2 flex items-center justify-center gap-3">
-                    <p className="font-display text-xs font-bold tracking-widest text-accent uppercase">A inteligência</p>
+                    <p className="font-display text-xs font-bold tracking-widest text-accent uppercase">Um método, não uma ferramenta</p>
                     <span className="tag-ia">IA</span>
                   </div>
                   <h2 className="font-display mt-3 text-4xl font-semibold tracking-tight">Dovia</h2>
                   <p className="mx-auto mt-4 max-w-lg text-muted">
-                    Imagine alguém que entra na sua empresa e, antes de falar, aprende o jeito da empresa. Sabe
-                    o que lhe compete e o que não lhe compete. Só começa a atender quando a equipe já viu que
-                    ela segura o lugar.
+                    A maior parte das empresas já pagou por IA e ela não pegou. Não lhe falta inteligência,
+                    falta-lhe um lugar dentro da casa onde viver. A Dovia é um método para instalar inteligência
+                    na sua empresa, a começar por esse lugar.
                   </p>
                 </div>
               </article>,
             ]}
+          />
+
+          <Encaixe
+            id="lugar"
+            partes={
+              largo
+                ? [
+                    <div key="lugar" className="grid items-start gap-10 lg:grid-cols-2">
+                      <LugarIntro />
+                      <ListaLugar itens={LUGAR} />
+                    </div>,
+                  ]
+                : [<LugarIntro key="intro" />, ...LUGAR.map((item) => <LinhaLugar key={item.t} item={item} />)]
+            }
           />
 
           <Encaixe
@@ -117,32 +131,18 @@ export default function Home() {
           />
 
           <Encaixe
-            id="lugar"
-            partes={
-              largo
-                ? [
-                    <div key="lugar" className="grid items-start gap-10 lg:grid-cols-2">
-                      <LugarIntro />
-                      <ListaLugar itens={LUGAR} />
-                    </div>,
-                  ]
-                : [<LugarIntro key="intro" />, ...LUGAR.map((item) => <LinhaLugar key={item.t} item={item} />)]
-            }
-          />
-
-          <Encaixe
             id="economia"
             partes={[
               <div key="eco" className="caixa-brilho rounded-3xl border border-line bg-surface px-6 py-10 backdrop-blur-md sm:px-10">
                 <Marca nome="gasto" className="size-20" />
                 <p className="font-display mt-6 text-xs font-bold tracking-widest text-accent uppercase">A economia</p>
                 <h2 className="font-display mt-3 max-w-3xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-                  Ela pode fazer quase tudo. O caro é deixar ela fazer quase tudo.
+                  A IA pode fazer tudo. E pode gastar tudo a fazer tudo.
                 </h2>
                 <p className="mt-6 max-w-2xl text-muted">
-                  Cada resposta gasta. Esse gasto chama-se token, e é a conta da inteligência. Ter dinheiro
-                  para muitos tokens não garante resultado. Garante quem sabe pedir a coisa certa, uma vez, e
-                  parar. A Dovia mostra esse gasto para a empresa aprender a operar, não só a pagar.
+                  Cada resposta gasta tokens, e o token é a economia da IA. O resultado não depende do tamanho
+                  da fatura, depende de quem opera: pedir a coisa certa, uma vez, e parar. A Dovia mede o uso e
+                  mostra-o, para a sua empresa aprender a operar a IA e não só a pagá-la.
                 </p>
               </div>,
             ]}
@@ -153,12 +153,18 @@ export default function Home() {
             partes={[
               <div key="falar" className="flex flex-col items-center text-center">
                 <h2 className="leitura font-display max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-                  Se a inteligência genérica não entra no jeito da sua empresa, escreva.
+                  Cada empresa tem o seu lugar, num endereço só dela. O da sua começa com uma conversa.
                 </h2>
                 <a href={`mailto:${MAIL}`} onClick={conversar} className="btn-ia btn-ia-grande mt-10">
                   <Simbolo className="size-6" />
                   Converse com o Dovia
                 </a>
+                <p className="mt-5 text-sm text-muted">
+                  Ou escreva aos sócios:{" "}
+                  <a href={`mailto:${MAIL}`} className="underline underline-offset-4 hover:text-ink">
+                    {MAIL}
+                  </a>
+                </p>
               </div>,
             ]}
           />
@@ -171,7 +177,12 @@ export default function Home() {
         <footer className="border-t border-line bg-surface/80 backdrop-blur-xl">
           <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-10">
             <Logo className="h-4 w-auto" />
-            <p className="max-w-sm text-sm text-muted">Dovia.si. A superinteligência que aprende a tua empresa.</p>
+            <p className="max-w-sm text-sm text-muted">Dovia.si. A superinteligência que aprende a sua empresa.</p>
+            <p className="text-sm text-muted">
+              <a href={`mailto:${MAIL}`} className="underline underline-offset-4 hover:text-ink">
+                {MAIL}
+              </a>
+            </p>
           </div>
         </footer>
       </div>
@@ -190,35 +201,35 @@ const METODO = [
   {
     i: "casa",
     t: "A empresa ensina primeiro",
-    p: "Pense no primeiro dia de um funcionário. Ele não chega dando ordens. Observa como vocês falam, o que não se faz, quem decide o quê. A inteligência entra do mesmo modo.",
+    p: "Pense no primeiro dia de um funcionário. Não entra a dar ordens. Observa como se fala na empresa, o que não se faz e quem decide o quê. A IA entra da mesma maneira.",
   },
   {
     i: "oficio",
-    t: "Ela tem um ofício, não todos",
-    p: "Quem cuida do financeiro não atende o cliente nem mexe no estoque. Cada inteligência da empresa tem a sua função, a sua voz e o que ela recusa. Antes de ficar à vista de todos, a gente prova se ela segura isso.",
+    t: "Um ofício, não todos",
+    p: "Quem trata das finanças não atende clientes nem mexe no armazém. Cada IA da empresa tem uma função e sabe o que recusa. Só passa a atender quando a equipa confirma que ela segura o lugar.",
   },
   {
     i: "setores",
-    t: "Cada setor com a sua",
-    p: "O comercial pode ter a sua. A oficina, a sua. A que guarda a empresa inteira continua no lugar. Nenhuma toma o ofício da outra.",
+    t: "Um bot por setor",
+    p: "O comercial pode ter o seu bot, a oficina o dela. A IA que conhece a empresa inteira continua no centro. Nenhum bot toma o ofício de outro.",
   },
 ];
 
 const LUGAR = [
   {
     i: "conversa",
-    t: "A conversa não some",
-    p: "A decisão da semana passada, o áudio, o arquivo. Fica no projeto, com o dia e a hora. Não precisa procurar no meio das mensagens do telefone.",
+    t: "A conversa fica",
+    p: "A decisão da semana passada, o áudio, o ficheiro. Ficam no projeto, com dia e hora, em vez de perdidos nas mensagens do telemóvel de alguém.",
   },
   {
     i: "tempo",
-    t: "O tempo dos dois lados",
-    p: "Quem está em Portugal e quem está no Brasil vêem a mesma agenda. O lembrete de uma pessoa não entra na vida do outro, a menos que seja da empresa.",
+    t: "Longe, mas na mesma agenda",
+    p: "Quem está em Portugal e quem está no Brasil veem a mesma agenda. O lembrete pessoal de um não entra na vida do outro, a não ser que seja da empresa.",
   },
   {
     i: "janela",
-    t: "Ela só vê o que você veria",
-    p: "Se você não entra naquele projeto, a inteligência também não entra. O conselho dela parte do que está à sua frente.",
+    t: "A IA só vê o que você veria",
+    p: "Se você não entra naquele projeto, a IA também não entra. Vê o que a empresa vê, e nada do que a empresa não veria.",
   },
 ];
 
@@ -363,13 +374,13 @@ function HeroMarca({ assinatura = false }: { assinatura?: boolean }) {
           <>
             Dovia.si.
             <span className="frase-grad mt-2 block">
-              A <span className="letra-si">S</span>uper<span className="letra-si">I</span>nteligência que aprende a tua empresa.
+              A <span className="letra-si">S</span>uper<span className="letra-si">I</span>nteligência que aprende a sua empresa.
             </span>
           </>
         ) : (
           <>
             A empresa não se adapta à IA.
-            <span className="mt-2 block text-accent">A IA se adapta à empresa.</span>
+            <span className="mt-2 block text-accent">A IA adapta-se à empresa.</span>
           </>
         )}
       </Frase>
@@ -400,10 +411,11 @@ function MetodoIntro() {
     <div>
       <p className="font-display text-xs font-bold tracking-widest text-accent uppercase">O método</p>
       <h2 className="leitura font-display mt-3 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
-        Contratar um plano de inteligência não faz a inteligência entender o seu negócio.
+        Contratar um plano de IA e largá-lo na empresa não faz a IA perceber o seu negócio.
       </h2>
       <p className="leitura mt-4 max-w-2xl text-muted">
-        Ela entende o mundo. A sua empresa é outra coisa. O método começa por aí.
+        Um modelo genérico conhece o mundo, não a sua casa. Não sabe como se fala aí dentro, não vê o que se passa e
+        gasta sem critério. Por isso a IA aprende a empresa antes de agir.
       </p>
     </div>
   );
@@ -424,11 +436,13 @@ function LugarIntro() {
     <div>
       <p className="font-display text-xs font-bold tracking-widest text-accent uppercase">O lugar</p>
       <h2 className="leitura font-display mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-        A inteligência precisa ver a empresa, não o mundo inteiro.
+        A IA precisa de ver a sua empresa, não o mundo inteiro.
       </h2>
       <p className="leitura mt-5 text-muted">
-        Um conselho bom nasce do que aconteceu aqui dentro. Se a conversa se perde no telefone e o arquivo fica
-        no computador de uma pessoa, ela opina no escuro. Por isso a empresa ganha um lugar só dela.
+        A Dovia começou com dois sócios, um em Castelo Branco e outro em Juiz de Fora. O que se combinava de manhã
+        já não estava em lado nenhum à tarde. O espaço entre os dois passou a ser um lugar fechado onde o trabalho
+        fica. Funcionou, e foi aí que se percebeu o negócio: cada empresa precisa de um lugar assim, que seja o
+        reflexo dela.
       </p>
     </div>
   );

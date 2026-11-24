@@ -4,8 +4,8 @@ import { Simbolo } from "@/components/logo";
 const MAIL = "agente@dovia.si";
 const MAX = 800;
 const ABERTURA =
-  "Olá. Sou o Dovia, a inteligência da Dovia. Posso explicar-lhe o método em poucas linhas, ou responder ao que o trouxe aqui. Por onde quer começar?";
-const SUGESTOES = ["O que é a Dovia?", "Já uso o ChatGPT", "Os meus dados ficam seguros?", "Quanto custa?"];
+  "Olá, sou o Dovia, a inteligência da Dovia. Posso explicar-lhe o método em poucas linhas. Ou, se preferir, diga-me onde se perde o trabalho na sua empresa e eu digo-lhe por onde começaria.";
+const SUGESTOES = ["O que é a Dovia?", "Já uso o ChatGPT. Porquê isto?", "Quem vê os dados da empresa?", "Quanto custa?"];
 
 type Msg = { papel: "dovia" | "visitante"; texto: string; erro?: boolean };
 
