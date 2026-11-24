@@ -1,0 +1,17 @@
+/* Reintegração da Dovia na proposta V2 (só acrescenta; os ficheiros do ChatGPT ficam como vieram). */
+/* Fundo do mundo em pixels (Campo, fixo por trás): a página V2 deixa de pintar fundo próprio. */
+/* Especificidade acima de landing.css, que é carregado depois. */
+.dv-page.dv-page, .dv-page.dv-page[data-theme] { background: transparent; position: relative; z-index: 1; }
+/* Logótipo oficial nos lugares do logótipo do ChatGPT (as medidas continuam as de .dv-logo). */
+.dv-slot-logo { display: contents; }
+.dv-slot-marca { display: block; }
+.dv-hero-marca { display: block; height: 3.2rem; width: auto; margin: 0 auto 28px; color: var(--ink); }
+@media (min-width: 640px) { .dv-hero-marca { height: 4.4rem; } }
+/* Ícone Entrar: mesmo desenho do botão de tema. */
+.dv-entrar { display: grid; place-items: center; border: 1px solid var(--line); color: var(--ink); width: 42px; height: 42px; border-radius: 50%; }
+.dv-entrar .dv-icon { width: 20px; height: 20px; margin: 0; }
+@media (max-width: 760px) { .dv-entrar { width: 36px; height: 36px; } }
+/* Assinatura da página atual, com o contraste corrigido na PR #2 (classes de styles.css). */
+.dv-slot-assinatura { margin-top: 72px; text-align: center; }
+.dv-assinatura { font-size: clamp(30px, 4.2vw, 60px); line-height: 1.1; letter-spacing: -0.04em; font-weight: 600; color: var(--ink); text-wrap: balance; }
+.dv-assinatura .frase-grad { display: block; margin-top: 0.15em; }
