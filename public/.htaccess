@@ -1,0 +1,7 @@
+# dovia.si · página pública (estática) + /api/conversa.php.
+# HTTP→HTTPS fica com o redirecionamento HTTPS da Hostinger (ativo no website); aqui só www → dovia.si.
+RewriteEngine On
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{HTTP_HOST} ^www\.dovia\.si$ [NC]
+RewriteRule ^(.*)$ https://dovia.si/$1 [R=301,L]
+Options -Indexes

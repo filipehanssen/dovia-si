@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import { Campo } from "@/components/campo";
 import { Logo, Simbolo } from "@/components/logo";
 import { Marca } from "@/components/marcas";
+import { Conversa, abrirConversa } from "@/components/conversa";
 
 const MAIL = "agente@dovia.si";
 
@@ -60,7 +61,7 @@ export default function Home() {
               <a href="https://office.dovia.si" className="grid size-11 place-items-center rounded-full text-muted hover:text-ink" aria-label="Entrar">
                 <Pessoa />
               </a>
-              <a href={`mailto:${MAIL}`} className="btn-ia">
+              <a href={`mailto:${MAIL}`} onClick={conversar} className="btn-ia">
                 <Simbolo className="size-3.5" />
                 <span className="hidden sm:inline">Converse com o Dovia</span>
                 <span className="sm:hidden">Converse</span>
@@ -154,7 +155,7 @@ export default function Home() {
                 <h2 className="leitura font-display max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
                   Se a inteligência genérica não entra no jeito da sua empresa, escreva.
                 </h2>
-                <a href={`mailto:${MAIL}`} className="btn-ia btn-ia-grande mt-10">
+                <a href={`mailto:${MAIL}`} onClick={conversar} className="btn-ia btn-ia-grande mt-10">
                   <Simbolo className="size-6" />
                   Converse com o Dovia
                 </a>
@@ -174,8 +175,15 @@ export default function Home() {
           </div>
         </footer>
       </div>
+      <Conversa />
     </div>
   );
+}
+
+/** Os botões «Converse com o Dovia» abrem a conversa; o mailto fica como alternativa sem JavaScript. */
+function conversar(e: { preventDefault: () => void }) {
+  e.preventDefault();
+  abrirConversa();
 }
 
 const METODO = [

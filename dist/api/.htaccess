@@ -1,0 +1,4 @@
+Options -Indexes
+<Files "_sistema.php">
+  Require all denied
+</Files>

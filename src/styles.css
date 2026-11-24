@@ -531,3 +531,298 @@ html[data-theme="claro"] .letra-si {
     animation: none;
   }
 }
+
+/* ---------- Conversa com o Dovia (popup) ---------- */
+.conversa-fab {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 186, 178, 0.75);
+  color: #e9fffc;
+  background-color: rgba(4, 24, 22, 0.72);
+  background-image: linear-gradient(180deg, rgba(0, 173, 166, 0.42), rgba(0, 40, 38, 0.1) 52%);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(216, 255, 251, 0.35),
+    0 12px 30px -12px rgba(0, 158, 152, 0.85);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.conversa-fab:hover {
+  transform: translateY(-2px);
+  border-color: rgba(216, 255, 251, 0.8);
+  box-shadow:
+    inset 0 1px 0 rgba(216, 255, 251, 0.45),
+    0 0 26px -6px rgba(0, 255, 244, 0.6);
+}
+.conversa-fab:active {
+  transform: scale(0.96);
+}
+.conversa-fab:focus-visible,
+.conversa-icone:focus-visible,
+.conversa-enviar:focus-visible,
+.conversa-sugestoes button:focus-visible {
+  outline: 2px solid #009e98;
+  outline-offset: 2px;
+}
+
+.conversa-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 58;
+  background: rgba(0, 0, 0, 0.22);
+}
+html[data-theme="claro"] .conversa-fundo {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.conversa {
+  --c-painel: rgba(12, 12, 12, 0.9);
+  --c-bolha: rgba(255, 255, 255, 0.06);
+  --c-eu: rgba(0, 158, 152, 0.2);
+  --c-eu-aro: rgba(0, 186, 178, 0.45);
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: calc(max(1.25rem, env(safe-area-inset-bottom)) + 4.25rem);
+  z-index: 59;
+  display: flex;
+  flex-direction: column;
+  width: min(24.5rem, calc(100vw - 2.5rem));
+  height: min(38rem, calc(var(--vh, 100svh) - 8rem));
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid var(--color-line);
+  background-color: var(--c-painel);
+  background-image: linear-gradient(180deg, rgba(0, 173, 166, 0.16), rgba(0, 158, 152, 0) 22%);
+  backdrop-filter: blur(22px) saturate(1.2);
+  box-shadow:
+    inset 0 1px 0 rgba(216, 255, 251, 0.28),
+    0 30px 80px -24px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(0, 158, 152, 0.12);
+  transform-origin: bottom right;
+}
+html[data-theme="claro"] .conversa {
+  --c-painel: rgba(255, 255, 255, 0.94);
+  --c-bolha: rgba(0, 0, 0, 0.045);
+  --c-eu: rgba(0, 158, 152, 0.12);
+  --c-eu-aro: rgba(0, 158, 152, 0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 30px 80px -28px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(0, 158, 152, 0.14);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .conversa {
+    animation: conversaEntra 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+@keyframes conversaEntra {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+
+.conversa-topo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 0.75rem 0.9rem 1rem;
+  border-bottom: 1px solid var(--color-line);
+}
+.conversa-avatar {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  border-radius: 999px;
+  color: var(--color-ink);
+  background: radial-gradient(circle at 50% 30%, rgba(0, 255, 244, 0.28), rgba(0, 158, 152, 0.08) 70%);
+  box-shadow: inset 0 0 0 1px rgba(0, 186, 178, 0.45);
+}
+.conversa-icone {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  border-radius: 999px;
+  color: var(--color-muted);
+}
+.conversa-icone:hover {
+  color: var(--color-ink);
+  background: var(--c-bolha);
+}
+
+.conversa-lista {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem;
+  scrollbar-width: thin;
+}
+.conversa-msg {
+  max-width: 86%;
+  padding: 0.65rem 0.85rem;
+  border-radius: 1.1rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.de-dovia {
+  align-self: flex-start;
+  background: var(--c-bolha);
+  border: 1px solid var(--color-line);
+  border-bottom-left-radius: 0.35rem;
+}
+.de-visitante {
+  align-self: flex-end;
+  background: var(--c-eu);
+  border: 1px solid var(--c-eu-aro);
+  border-bottom-right-radius: 0.35rem;
+}
+.com-erro {
+  color: var(--color-muted);
+  border-style: dashed;
+}
+.conversa-pontos {
+  display: inline-flex;
+  gap: 0.3rem;
+  align-items: center;
+  padding: 0.85rem 0.95rem;
+}
+.conversa-pontos i {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--color-muted);
+  opacity: 0.5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .conversa-pontos i {
+    animation: conversaPonto 1.1s ease-in-out infinite;
+  }
+  .conversa-pontos i:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .conversa-pontos i:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+}
+@keyframes conversaPonto {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+.conversa-sugestoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+.conversa-sugestoes button {
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--c-eu-aro);
+  font-size: 0.8rem;
+  color: var(--color-ink);
+  background: transparent;
+  transition: background-color 0.15s ease;
+}
+.conversa-sugestoes button:hover {
+  background: var(--c-eu);
+}
+
+.conversa-escrever {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  margin: 0 0.75rem;
+  padding: 0.4rem 0.4rem 0.4rem 0.9rem;
+  border-radius: 1.25rem;
+  border: 1px solid var(--color-line);
+  background: var(--c-bolha);
+}
+.conversa-escrever:focus-within {
+  border-color: var(--c-eu-aro);
+}
+.conversa-escrever textarea {
+  flex: 1;
+  min-height: 2.25rem;
+  max-height: 7.5rem;
+  padding: 0.45rem 0;
+  resize: none;
+  field-sizing: content;
+  background: transparent;
+  color: var(--color-ink);
+  font-size: 1rem;
+  line-height: 1.4;
+  outline: none;
+}
+.conversa-escrever textarea::placeholder {
+  color: var(--color-faint);
+}
+.conversa-enviar {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  border-radius: 999px;
+  color: #000000;
+  background: linear-gradient(180deg, #00ada6, #009089);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.conversa-enviar:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.conversa-enviar:not(:disabled):active {
+  transform: scale(0.94);
+}
+.conversa-nota {
+  padding: 0.55rem 1rem 0.8rem;
+  font-size: 0.7rem;
+  color: var(--color-faint);
+  text-align: center;
+}
+.conversa-nota a {
+  color: var(--color-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 639px) {
+  .conversa {
+    inset: 0;
+    width: 100%;
+    height: var(--vh, 100svh);
+    border-radius: 0;
+    border: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .conversa-fundo,
+  .conversa-fab-aberta {
+    display: none;
+  }
+  html.conversa-aberta,
+  html.conversa-aberta body {
+    overflow: hidden;
+  }
+}
