@@ -1,0 +1,166 @@
+[
+  {
+    "key": "honda",
+    "name": "Honda",
+    "source": "https://www.vendedorsamurai.com.br/",
+    "asset_url": "https://static.wixstatic.com/media/c201f8_0b7cb79779aa4c56bdecdc39f042daa4~mv2.png",
+    "file": "public/assets/trajetorias/honda.png",
+    "status": "obtido",
+    "consultado_em": "2026-11-25",
+    "relacao": "Contratante apresentado no site profissional de Felipe Costa"
+  },
+  {
+    "key": "sebrae",
+    "name": "Sebrae",
+    "source": "https://www.vendedorsamurai.com.br/",
+    "asset_url": "https://static.wixstatic.com/media/c201f8_2286c47985174971975745f341789ba7~mv2.png",
+    "file": "public/assets/trajetorias/sebrae.png",
+    "status": "obtido",
+    "consultado_em": "2026-11-25",
+    "relacao": "Contratante apresentado no site profissional de Felipe Costa; SEBRAE São Paulo na trajetória de Filipe através da WebAula, conforme briefing"
+  },
+  {
+    "key": "unilever",
+    "name": "Unilever",
+    "source": "https://www.vendedorsamurai.com.br/",
+    "asset_url": "https://static.wixstatic.com/media/c201f8_8a0bcd9ee0c5402984f95aa1e5e5d25e~mv2.png",
+    "file": "public/assets/trajetorias/unilever.png",
+    "status": "obtido",
+    "consultado_em": "2026-11-25",
+    "relacao": "Contratante apresentado no site profissional de Felipe Costa"
+  },
+  {
+    "key": "orthopride",
+    "name": "Orthopride",
+    "source": "https://www.vendedorsamurai.com.br/",
+    "asset_url": "https://static.wixstatic.com/media/c201f8_456ef69481d044f789509c37f6893db7~mv2.jpg",
+    "file": "public/assets/trajetorias/orthopride.png",
+    "status": "obtido",
+    "consultado_em": "2026-11-25",
+    "relacao": "Contratante apresentado no site profissional de Felipe Costa"
+  },
+  {
+    "key": "eternit",
+    "name": "Eternit",
+    "source": "https://www.vendedorsamurai.com.br/",
+    "status": "obtido",
+    "asset_url": "https://static.wixstatic.com/media/c201f8_b8f47a80019b4f9ea1c0969c9899aa74~mv2.png",
+    "file": "public/assets/trajetorias/eternit.png",
+    "consultado_em": "2026-11-25",
+    "relacao": "Contratante apresentado no site profissional de Felipe Costa"
+  },
+  {
+    "key": "ford",
+    "name": "Ford",
+    "source": "https://www.vendedorsamurai.com.br/",
+    "asset_url": "https://static.wixstatic.com/media/c201f8_89c473ee0a534cbf96a2f169e6559358~mv2.png",
+    "file": "public/assets/trajetorias/ford.png",
+    "status": "obtido",
+    "consultado_em": "2026-11-25",
+    "relacao": "Contratante apresentado no site profissional de Felipe Costa"
+  },
+  {
+    "key": "bpc",
+    "name": "Banco BPC",
+    "source": "https://www.vendedorsamurai.com.br/alguns-clientes",
+    "asset_url": "https://static.wixstatic.com/media/c201f8_7451faa8efb24db69fc22e5919e66f5d~mv2.png",
+    "file": "public/assets/trajetorias/bpc.png",
+    "status": "obtido",
+    "consultado_em": "2026-11-25",
+    "relacao": "Contratante apresentado no site profissional de Felipe Costa"
+  },
+  {
+    "key": "csn",
+    "name": "Fundação CSN",
+    "source": "https://www.vendedorsamurai.com.br/alguns-clientes",
+    "asset_url": "https://static.wixstatic.com/media/c201f8_ae77f5df82ab4c5895a3f2c1be497b1e~mv2.png",
+    "file": "public/assets/trajetorias/csn.png",
+    "status": "obtido",
+    "consultado_em": "2026-11-25",
+    "relacao": "Contratante apresentado no site profissional de Felipe Costa"
+  },
+  {
+    "key": "tam",
+    "name": "TAM Linhas Aéreas",
+    "source": "https://commons.wikimedia.org/wiki/File:TAM_Airlines_Logo.svg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/TAM_Airlines_Logo.svg",
+    "file": "public/assets/trajetorias/tam.svg",
+    "status": "obtido",
+    "consultado_em": "2026-11-25",
+    "relacao": "Projeto através da WebAula, conforme informação fornecida por Filipe Hanssen"
+  },
+  {
+    "key": "vivo",
+    "name": "Vivo",
+    "source": "https://commons.wikimedia.org/wiki/File:Vivo_(Brazil)_logo.svg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Vivo_%28Brazil%29_logo.svg",
+    "file": "public/assets/trajetorias/vivo.svg",
+    "status": "obtido",
+    "consultado_em": "2026-11-25",
+    "relacao": "Projeto através da WebAula, conforme informação fornecida por Filipe Hanssen"
+  },
+  {
+    "key": "vale",
+    "name": "Vale",
+    "source": "https://vale.com",
+    "asset_url": "https://vale.com/documents/44618/9988240/Logotipo_Vale.svg.png/f4c0e958-ae3d-2133-68ff-5defa86d0b27?version=1.0&t=1761247930630&imagePreview=1",
+    "file": "public/assets/trajetorias/vale.png",
+    "status": "obtido",
+    "consultado_em": "2026-11-25",
+    "relacao": "Projeto através da WebAula, conforme informação fornecida por Filipe Hanssen"
+  },
+  {
+    "key": "estacio",
+    "name": "Universidade Estácio de Sá",
+    "source": "https://estacio.br",
+    "status": "download pendente",
+    "consultado_em": "2026-11-25",
+    "relacao": "Projeto através da WebAula, conforme informação fornecida por Filipe Hanssen",
+    "asset_url": "https://cdn.portal.estacio.br/logotipo_marca_estacio_preto_HOME_d4bc9da518_ed6850a937.svg",
+    "pendencia": "Ficheiro oficial identificado, mas o servidor excedeu o tempo de resposta nas tentativas de download. Nome mantido em texto; confirmar também a versão histórica."
+  },
+  {
+    "key": "cob",
+    "name": "Comité Olímpico do Brasil",
+    "source": "https://www.cob.org.br",
+    "asset_url": "https://www.cob.org.br/assets/images/logo.png",
+    "file": "public/assets/trajetorias/cob.png",
+    "status": "obtido",
+    "consultado_em": "2026-11-25",
+    "relacao": "Projeto através da WebAula, conforme informação fornecida por Filipe Hanssen"
+  },
+  {
+    "key": "itau",
+    "name": "Banco Itaú",
+    "source": "https://commons.wikimedia.org/wiki/File:Banco_Ita%C3%BA_logo.svg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Banco_Ita%C3%BA_logo.svg",
+    "file": "public/assets/trajetorias/itau.svg",
+    "status": "obtido",
+    "consultado_em": "2026-11-25",
+    "relacao": "Projeto através da WebAula, conforme informação fornecida por Filipe Hanssen"
+  },
+  {
+    "key": "unibh",
+    "name": "UniBH",
+    "status": "nome em texto",
+    "pendencia": "Versão correspondente à época do projeto não confirmada; a marca pública encontrada é de 2018.",
+    "source": "https://www.unibh.br/noticias/nova-marca-do-unibh-a-revolucao-comeca-agora/",
+    "relacao": "Projeto através da WebAula, conforme briefing"
+  },
+  {
+    "key": "unigranrio",
+    "name": "Unigranrio",
+    "status": "nome em texto",
+    "pendencia": "Site atual utiliza Afya; versão histórica adequada ainda por confirmar.",
+    "source": "https://portal.unigranrio.edu.br",
+    "relacao": "Projeto através da WebAula, conforme briefing"
+  },
+  {
+    "key": "mercantil",
+    "name": "Banco Mercantil do Brasil",
+    "status": "nome em texto",
+    "pendencia": "Marca atual diferente da designação histórica; ficheiro histórico adequado por confirmar.",
+    "source": "https://www.bancomercantil.com.br",
+    "relacao": "Projeto através da WebAula, conforme briefing"
+  }
+]
