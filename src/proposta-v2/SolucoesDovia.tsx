@@ -17,3 +17,5 @@ export default function SolucoesDovia() {
  }, []);
  return <><div ref={root} dangerouslySetInnerHTML={{ __html: markup }} /><CasaDovia root={root} /></>;
 }
+
+import "./revisao-editorial.css";

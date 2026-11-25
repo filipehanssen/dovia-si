@@ -9,6 +9,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: fileURLToPath(new URL("./index.html", import.meta.url)),
+        quemSomos: fileURLToPath(new URL("./quem-somos.html", import.meta.url)),
         solucoes: fileURLToPath(new URL("./solucoes.html", import.meta.url)),
       },
     },
