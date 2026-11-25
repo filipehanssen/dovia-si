@@ -1,0 +1,141 @@
+/* Menu de navegação compacto (≤900 px). No computador (≥901 px) a navegação do cabeçalho fica visível, com o mesmo conjunto de ligações. */
+.dv-slot-menu { display: none; }
+.dv-menu-botao {
+  display: none;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.dv-menu-botao .dv-icon { width: 20px; height: 20px; margin: 0; }
+.dv-menu-botao:focus-visible,
+.dv-menu-painel a:focus-visible {
+  outline: 2px solid #009e98;
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .dv-header nav { display: none !important; }
+  .dv-slot-menu { display: contents; }
+  .dv-menu-botao { display: grid; }
+  /* Com o botão do menu, «Vamos conversar» no cabeçalho fica só com o ícone, para nada ficar cortado. */
+  .dv-header .dv-header-actions { gap: 6px; }
+  .dv-header .dv-header-actions .dv-button {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    padding: 0;
+    gap: 0;
+  }
+  .dv-header .dv-header-actions .dv-button svg { display: block; width: 18px; height: 18px; margin: 0; }
+  .dv-header .dv-header-actions .dv-button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .dv-header { --dv-header-h: 74px; }
+  .dv-menu-fundo {
+    display: block;
+    position: fixed;
+    top: var(--dv-header-h, 74px);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 32;
+    background: color-mix(in srgb, #000 48%, transparent);
+  }
+  html[data-theme="claro"] .dv-menu-fundo {
+    background: color-mix(in srgb, #fff 48%, transparent);
+  }
+  .dv-menu-painel {
+    position: fixed;
+    top: var(--dv-header-h, 74px);
+    right: 12px;
+    left: 12px;
+    z-index: 33;
+    max-width: 400px;
+    margin-left: auto;
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 22px;
+    background: color-mix(in srgb, #000 92%, transparent);
+    color: #fff;
+    box-shadow: 0 16px 40px color-mix(in srgb, #000 18%, transparent);
+    backdrop-filter: blur(22px);
+  }
+  html[data-theme="claro"] .dv-menu-painel {
+    border-color: rgba(0, 0, 0, 0.15);
+    background: color-mix(in srgb, #fff 92%, transparent);
+    color: #000;
+    box-shadow: 0 16px 40px color-mix(in srgb, #000 10%, transparent);
+  }
+  .dv-menu-painel nav { display: flex; flex-direction: column; gap: 4px; }
+  .dv-menu-painel a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    color: inherit;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  /* Página atual: fundo preenchido e texto em destaque — sem faixa ou contorno lateral. */
+  .dv-menu-painel a[aria-current="page"] {
+    background: color-mix(in srgb, #009e98 22%, #000);
+    color: #fff;
+    font-weight: 600;
+  }
+  html[data-theme="claro"] .dv-menu-painel a[aria-current="page"] {
+    background: color-mix(in srgb, #009e98 16%, #fff);
+    color: #045e59;
+  }
+}
+
+/* O painel e o fundo ficam abaixo da conversa (z 58–60) e não cobrem o cabeçalho nem o logótipo. */
+@media (prefers-reduced-motion: reduce) {
+  .dv-menu-painel, .dv-menu-fundo { transition: none; }
+}
+html.dv-menu-aberto,
+html.dv-menu-aberto body { overflow: hidden; }
+
+/* Navegação do cabeçalho no computador: mesma lógica do menu do telemóvel. */
+.dv-header nav a {
+  padding: 8px 14px;
+  border-radius: 100px;
+  color: inherit;
+  text-decoration: none;
+}
+.dv-header nav a:hover { color: var(--ink); }
+.dv-header nav a[aria-current="page"] {
+  background: color-mix(in srgb, #009e98 22%, #000);
+  color: #fff;
+  font-weight: 600;
+}
+html[data-theme="claro"] .dv-header nav a[aria-current="page"],
+.dv-page[data-theme="claro"] .dv-header nav a[aria-current="page"] {
+  background: color-mix(in srgb, #009e98 16%, #fff);
+  color: #045e59;
+}
+.dv-header nav a:focus-visible {
+  outline: 2px solid #009e98;
+  outline-offset: 3px;
+}
+@media (min-width: 901px) {
+  .dv-header nav a { white-space: nowrap; }
+}
+@media (max-width: 1050px) and (min-width: 901px) {
+  .dv-header nav a { padding: 7px 10px; }
+}
