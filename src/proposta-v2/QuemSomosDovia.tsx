@@ -5,6 +5,7 @@ import { mountDovia } from "./landing.js";
 import rawMarkup from "./quem-somos.html?raw";
 import "./landing.css";
 import "./quem-somos.css";
+import "./trajetorias.css";
 const markup = prepararMarkup(rawMarkup, false);
 export default function QuemSomosDovia() {
   const root = useRef<HTMLDivElement>(null);
