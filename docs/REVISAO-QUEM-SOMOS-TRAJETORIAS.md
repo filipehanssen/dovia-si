@@ -8,17 +8,17 @@ Estrutura React/Vite, rota /quem-somos, metadados, navegação, fotografias e en
 
 ## Alterado
 
-A secção de origem passa a uma sequência de três momentos: Vitrine Shop, percursos próprios e reencontro. Não atribui datas não fornecidas. Biografias mais concisas; WebAula destacada na introdução de Filipe, música apenas como experiência complementar.
+A secção institucional apresenta integralmente o texto aprovado «Experiência que se complementa», seguida diretamente dos perfis. A narrativa cronológica foi retirada. Biografias mais concisas; WebAula destacada na introdução de Filipe, música apenas como experiência complementar.
 
 ## Acrescentado
 
-Galerias independentes por fundador, com quatro marcas visíveis e expansão nativa para as restantes. 13 ficheiros de logótipos em 14 posições (SEBRAE partilhado), mais quatro nomes em texto. Imagens locais, proporções preservadas, sem filtros de cor; painéis brancos nos dois temas para conservar a identidade das marcas. Linha do tempo com animação discreta e respeito por movimento reduzido.
+Galerias independentes por fundador, com quatro marcas visíveis e expansão nativa para as restantes. 13 ficheiros de logótipos em 14 posições (SEBRAE partilhado), mais quatro nomes em texto. Imagens locais, proporções preservadas, sem filtros de cor; painéis brancos nos dois temas para conservar a identidade das marcas. Composição tipográfica objetiva e respeito por movimento reduzido.
 
 A atribuição é explícita: experiência anterior dos fundadores, não clientes da Dovia. No perfil de Filipe, projetos através da WebAula; no de Felipe, organizações apresentadas no seu website profissional.
 
 ## Fontes e pendências editoriais
 
-Ver `trajetorias-fontes.json` para origem e URL de cada ficheiro. As oito organizações de Felipe foram confirmadas nas páginas do seu website. As relações de Filipe com organizações e a história da Vitrine Shop provêm do briefing do próprio fundador; os sites consultados confirmam os ficheiros das marcas, não a participação nos projetos.
+Ver `trajetorias-fontes.json` para origem e URL de cada ficheiro. As oito organizações de Felipe foram confirmadas nas páginas do seu website. As relações de Filipe com organizações provêm do briefing do próprio fundador; os sites consultados confirmam os ficheiros das marcas, não a participação nos projetos.
 
 - Estácio: download oficial excedeu o tempo de resposta; nome em texto.
 - UniBH: versão encontrada de 2018; confirmar a época do projeto.
@@ -39,6 +39,6 @@ Ver `trajetorias-fontes.json` para origem e URL de cada ficheiro. As oito organi
 
 ## Revisão e integração pelo Grok Bot
 
-Rever narrativa, marcas e pendências; testar na infraestrutura de staging. Integrar apenas após aprovação. O PR contém fontes e imagens, não o diretório `dist`; executar `npm ci` e `npm run build` no fluxo habitual. As regras de URL e metadados existentes não precisam de alteração.
+Rever texto institucional, marcas e pendências; testar na infraestrutura de staging. Integrar apenas após aprovação. O PR contém fontes e imagens, não o diretório `dist`; executar `npm ci` e `npm run build` no fluxo habitual. As regras de URL e metadados existentes não precisam de alteração.
 
 Ficheiros: `src/proposta-v2/QuemSomosDovia.tsx`, `src/proposta-v2/quem-somos.html`, `src/proposta-v2/trajetorias.css`, `public/assets/trajetorias/*`, este documento e `docs/trajetorias-fontes.json`.
