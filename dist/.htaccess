@@ -7,3 +7,6 @@ RewriteRule ^(.*)$ https://dovia.si/$1 [R=301,L]
 Options -Indexes
 # /solucoes (e /solucoes/) servem solucoes.html, com meta próprias. Outros caminhos inexistentes continuam a dar 404.
 RewriteRule ^solucoes/?$ /solucoes.html [L]
+
+# Página institucional com metadados próprios; sem fallback global.
+RewriteRule ^quem-somos/?$ /quem-somos.html [L]

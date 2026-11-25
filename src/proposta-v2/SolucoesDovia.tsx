@@ -6,6 +6,7 @@ import { mountSolucoes } from "./solucoes.js";
 import { CasaDovia, prepararMarkup } from "./CasaDovia";
 import "./landing.css";
 import "./solucoes.css";
+import "./revisao-editorial.css";
 const markup = prepararMarkup(rawMarkup.replaceAll("Dovia_Landing_V2.html", "/"), false);
 export default function SolucoesDovia() {
  const root = useRef<HTMLDivElement>(null);
@@ -18,4 +19,3 @@ export default function SolucoesDovia() {
  return <><div ref={root} dangerouslySetInnerHTML={{ __html: markup }} /><CasaDovia root={root} /></>;
 }
 
-import "./revisao-editorial.css";
