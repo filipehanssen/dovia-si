@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import { Campo } from "@/components/campo";
 import { Logo } from "@/components/logo";
 import { Conversa } from "@/components/conversa";
-import { MenuDovia } from "./MenuDovia";
+import { MenuDovia, paginaAtual } from "./MenuDovia";
 import "./casa-dovia.css";
 import "./menu-dovia.css";
 
@@ -16,6 +16,7 @@ const PESSOA = '<svg viewBox="0 0 24 24" class="dv-icon" fill="none" stroke="cur
 /* Prepara o HTML do ChatGPT: troca os logótipos por lugares para o oficial, junta o Entrar ao cabeçalho e, na home, a marca animada e a assinatura. */
 export function prepararMarkup(raw: string, home: boolean): string {
   let s = raw.replace(SVG_LOGO, '<span class="dv-slot-logo"></span>');
+  s = s.replace(/<nav aria-label="Navegação principal">[\s\S]*?<\/nav>/, '<nav aria-label="Navegação principal"><a href="/">Início</a><a href="/solucoes">Soluções</a><a href="/quem-somos">Quem é a Dovia</a></nav>');
   s = s.replace('<div class="dv-header-actions">', '<div class="dv-header-actions"><span class="dv-slot-menu"></span>');
   s = s.replace(/<a class="dv-button dv-small([^"']*)" href="([^"]*)">/g, '<a class="dv-button dv-small$1" href="$2" aria-label="Vamos conversar">');
   s = s.replace('<button class="dv-theme"', '<a class="dv-entrar" href="https://office.dovia.si" aria-label="Entrar (equipa Dovia)" title="Entrar (equipa Dovia)">' + PESSOA + '</a><button class="dv-theme"');
@@ -33,6 +34,13 @@ export function CasaDovia({ root }: { root: RefObject<HTMLDivElement | null> }) 
   useLayoutEffect(() => {
     const r = root.current; if (!r) return;
     setSlots({ logos: [...r.querySelectorAll(".dv-slot-logo")], marca: r.querySelector(".dv-slot-marca"), assinatura: r.querySelector(".dv-slot-assinatura"), menu: r.querySelector(".dv-slot-menu") });
+    const atual = paginaAtual();
+    r.querySelectorAll(".dv-header nav a").forEach((a) => {
+      const href = a.getAttribute("href") || "";
+      const chave = href === "/" ? "inicio" : href.includes("solucoes") ? "solucoes" : href.includes("quem-somos") ? "quem-somos" : "";
+      if (chave && chave === atual) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
   }, [root]);
   return (
     <>

@@ -1,4 +1,4 @@
-/* Menu compacto no telemóvel (≤680 px): Início, Soluções, Quem é a Dovia.
+/* Menu compacto até 900 px: Início, Soluções, Quem é a Dovia.
    Fecha com toque fora, Escape e ao escolher. Entrar fica no rodapé, como já estava. */
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -9,7 +9,7 @@ const LIGACOES = [
   { href: "/quem-somos", rotulo: "Quem é a Dovia", chave: "quem-somos" },
 ] as const;
 
-function paginaAtual() {
+export function paginaAtual() {
   const p = location.pathname.replace(/\/+$/, "") || "/";
   if (/^\/solucoes(\.html)?$/.test(p)) return "solucoes";
   if (/^\/quem-somos(\.html)?$/.test(p)) return "quem-somos";

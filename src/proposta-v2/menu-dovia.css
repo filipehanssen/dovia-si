@@ -1,4 +1,4 @@
-/* Menu de navegação no telemóvel (≤680 px). No computador a navegação do cabeçalho permanece. */
+/* Menu de navegação compacto (≤900 px). No computador (≥901 px) a navegação do cabeçalho fica visível, com o mesmo conjunto de ligações. */
 .dv-slot-menu { display: none; }
 .dv-menu-botao {
   display: none;
@@ -21,7 +21,8 @@
   outline-offset: 3px;
 }
 
-@media (max-width: 680px) {
+@media (max-width: 900px) {
+  .dv-header nav { display: none !important; }
   .dv-slot-menu { display: contents; }
   .dv-menu-botao { display: grid; }
   /* Com o botão do menu, «Vamos conversar» no cabeçalho fica só com o ícone, para nada ficar cortado. */
@@ -109,3 +110,32 @@
 }
 html.dv-menu-aberto,
 html.dv-menu-aberto body { overflow: hidden; }
+
+/* Navegação do cabeçalho no computador: mesma lógica do menu do telemóvel. */
+.dv-header nav a {
+  padding: 8px 14px;
+  border-radius: 100px;
+  color: inherit;
+  text-decoration: none;
+}
+.dv-header nav a:hover { color: var(--ink); }
+.dv-header nav a[aria-current="page"] {
+  background: color-mix(in srgb, #009e98 22%, #000);
+  color: #fff;
+  font-weight: 600;
+}
+html[data-theme="claro"] .dv-header nav a[aria-current="page"],
+.dv-page[data-theme="claro"] .dv-header nav a[aria-current="page"] {
+  background: color-mix(in srgb, #009e98 16%, #fff);
+  color: #045e59;
+}
+.dv-header nav a:focus-visible {
+  outline: 2px solid #009e98;
+  outline-offset: 3px;
+}
+@media (min-width: 901px) {
+  .dv-header nav a { white-space: nowrap; }
+}
+@media (max-width: 1050px) and (min-width: 901px) {
+  .dv-header nav a { padding: 7px 10px; }
+}

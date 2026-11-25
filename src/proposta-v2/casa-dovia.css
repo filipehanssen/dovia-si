@@ -23,7 +23,7 @@
 .dv-page :is(.dv-button, .dv-switch, .dv-ai-badge, .dv-dots, .dv-header),
 .dv-page :is(.dv-button, .dv-switch, .dv-header) * { text-shadow: none; }
 /* Cartões e painéis: base quase opaca da cor do tema por baixo do brilho do ChatGPT (sem blur). */
-.dv-page :is(.dv-card, .dv-question-card, .ds-system > div, .ds-reflection-panel, .ds-path-step, .ds-reflection-details li, .ds-home-link, .ds-example-notice),
+.dv-page :is(.dv-card, .dv-fusao-bloco, .dv-question-card, .ds-system > div, .ds-reflection-panel, .ds-path-step, .ds-reflection-details li, .ds-home-link, .ds-example-notice),
 .ds-page .ds-secondary {
   background-color: color-mix(in srgb, var(--bg) 88%, transparent);
 }
